@@ -65,7 +65,7 @@
 	
 	```account unlock 0x0d45f69b508e531b53ae0e759d83bab770c9 notimeout```
 
-## 发起提案, 
+## 发起提案
 
 * CMD 
 
