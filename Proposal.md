@@ -21,7 +21,7 @@
 
 * CMD
 	
-	```load_contract_abi a7b296cdf2c3164a13191014bf9551ea655a```
+	```load_contract_abi <token_address>```
 
 	这个demo最终是触发一个转账的多签交易.
 
@@ -29,7 +29,7 @@
 
 * CMD
 	
-	```load_contract_abi 0x99496b786bb418c4211a1ff7535b2d9d81a3```
+	```load_contract_abi <authorization_address>```
 
 ## 创建多签账户 
 
