@@ -1,49 +1,40 @@
 # 准备工作
 
+## 多个密钥 
+
 * 授权公钥A 
 
 	```
-	{"Pubkey":"0x049998999fcdba044bdd81a6d87de60f12d55c200bdd93b3c011d1ce4c916321439f432ea58eb79c4c4b3011231b57ec21fe086ae1bd67519cce2b85207d49270e"}
+	{"Pubkey":"04b1037d072b03a426e4621ca0e9842a59dfb5c3288cc48134e1006535f7b3dcb4a663ee3714aba1908cb5b182285107fdd7fdf5333c0d4d9e1983c49f30912e32"}
 	```
 
 * 授权公钥B 
 
 	```
-	{"Pubkey":"0x0479dff263e4af1ea7aced5a5944c8d1b7cadda1019c869a650df9433e32b4b6bebe98d2c41b1150559111ceec86830d45f69b508e531b53ae0e759d83bab770c9"}
+	{"Pubkey":"04c5654507a01be21db37b13cd528a64334cb7e44b964141c089c9cfd49e23fa50f6ac42fb0e0496a83b70c0e6c41e35849356c65ad1a63145e521ed970ab46ae6"}
 	```
 
-* 普通地址 
+## Tips
 
-	```account unlock 0x3a0d55dd4a6791011313ec4add1aa2c5c9d8 notimeout```
+默认已配置如下环境
+```
+AELF_CLI_DATADIR
+AELF_CLI_ENDPOINT
+AELF_CLI_ACCOUNT
+```
 
-# 操作
-## Token合约abi
-
-* CMD
-	
-	```load_contract_abi <token_address>```
-
-	这个demo最终是触发一个转账的多签交易.
-
-## Authorization合约abi  
-
-* CMD
-	
-	```load_contract_abi <authorization_address>```
 
 ## 创建多签账户 
 
 * CMD 
 
-	```create_msig_account <address> <executing_threshold> <proposer_threshold> <pubkey_weight> <pubkey_weight>```
-
-	```<address>``` 发起创建的普通地址
+	```create-multi-sig <executing_threshold> <proposer_threshold> <authinfo>```
 
 	```<executing_threshold>``` 用生成的多签账户触发执行提案的权限threshold（同意该提案的公钥的权限总和的下限）
 
 	```<proposer_threshold>``` 发起提案提案权限（发起提案人的公钥的权限下限）
 
-	```<pubkey_weight>``` 至少1个授权公钥(如授权公钥A, 授权公钥B)，并附带权限(weight）
+	```<authinfo>``` 至少1个授权公钥(如授权公钥A, 授权公钥B)，并附带权限(weight）
 
 * 交易结果
  
@@ -51,35 +42,26 @@
 
 * Demo
 	
-	```
-	create_msig_account 0x3a0d55dd4a6791011313ec4add1aa2c5c9d8 2 0 {"Pubkey":"0x049998999fcdba044bdd81a6d87de60f12d55c200bdd93b3c011d1ce4c916321439f432ea58eb79c4c4b3011231b57ec21fe086ae1bd67519cce2b85207d49270e","Weight":"1"} {"Pubkey":"0x0479dff263e4af1ea7aced5a5944c8d1b7cadda1019c869a650df9433e32b4b6bebe98d2c41b1150559111ceec86830d45f69b508e531b53ae0e759d83bab770c9","Weight":"1"}
-	```
+	```create-multi-sig 2 0 [{"PubKey":"04b1037d072b03a426e4621ca0e9842a59dfb5c3288cc48134e1006535f7b3dcb4a663ee3714aba1908cb5b182285107fdd7fdf5333c0d4d9e1983c49f30912e32","Weight":"1"},{"PubKey":"04c5654507a01be21db37b13cd528a64334cb7e44b964141c089c9cfd49e23fa50f6ac42fb0e0496a83b70c0e6c41e35849356c65ad1a63145e521ed970ab46ae6","Weight":"1"}]```
 
-## unlock 授权公钥
-
-* CMD 
-
-	可假设其他人的操作
-
-	```account unlock 0xec21fe086ae1bd67519cce2b85207d49270e notimeout```
-	
-	```account unlock 0x0d45f69b508e531b53ae0e759d83bab770c9 notimeout```
 
 ## 发起提案
 
 * CMD 
 
-	```propose <address> <msig_address> <name> <time> <packed_txn>```
-
-	```<address>``` 发起提案的账户
+	```propose <name> <msig_address> <time> <target_address> <method_name> <params>```
+	
+	```<name>``` 提案名称（自定义）
 
 	```<msig_address>``` 多签账户地址
 
-	```<name>``` 提案名称（自定义）
-
 	```<time>``` 超时时间（秒）
 
-	```<packed_txn>``` packed txn (from是多签账户地址)
+	```<target_address>``` target contract address which packed_txn is for
+
+	```<method_name>``` invoked method in target contract
+
+	```<params>``` parameters for invoked method in target contract
 
 * 交易结果
 
@@ -88,27 +70,37 @@
 * Demo
 
 	```
-	propose 0x3a0d55dd4a6791011313ec4add1aa2c5c9d8 100222450a41049998999fcdba044bdd81a6 InitializeToken 60 {"from":"100222450a41049998999fcdba044bdd81a6","to":"99496b786bb418c4211a1ff7535b2d9d81a3","method":"Initialize","params":["aelf","AElf","100000","1"]}
+	propose InitializeToken ELF_4a5F84J6Q6STtdqaSG9f7AEQq7kEgSqGSpv3J6aoHQXLxUQ 3600 ELF_4Qna4KWEr9XyxewGNHku1gwUvqtfsARSHcwjd3WXBpLw9Yx Initialize ["aelf","AElf","100000","1"]
 	```
 
 ## 查看提案
 
 * CMD 
 
-	```check_proposal <proposal_id>```
+	```check-proposal <proposal_id>```
+
+* Demo
+	
+	```check-proposal e49a32f74695ecb81ec1f504ac5506cb462fbb19159fe01c46c33df1c8282e93```
 
 ## 通过提案
 
 * CMD 
 
-	```approve_proposal <address> <proposal_id>```
-
+	```approve-proposal <proposal_id>```
 	
-	```<address>``` (授权公钥的地址才有效)
+
+* Demo
+
+	```approve-proposal e49a32f74695ecb81ec1f504ac5506cb462fbb19159fe01c46c33df1c8282e93```
 
 ## 执行提案
 
 * CMD 
 
-	```release_proposal <address> <proposal_id>```
+	```release <proposal_id>```
+
+* Demo
+
+	```release e49a32f74695ecb81ec1f504ac5506cb462fbb19159fe01c46c33df1c8282e93```
 
