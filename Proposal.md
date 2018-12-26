@@ -49,7 +49,7 @@ AELF_CLI_ACCOUNT
 
 * CMD 
 
-	```propose <name> <msig_address> <time> <target_address> <method_name> <params>```
+	```create-proposal <name> <msig_address> <time> <target_address> <method_name> <params>```
 	
 	```<name>``` 提案名称（自定义）
 
@@ -70,7 +70,7 @@ AELF_CLI_ACCOUNT
 * Demo
 
 	```
-	propose InitializeToken ELF_4a5F84J6Q6STtdqaSG9f7AEQq7kEgSqGSpv3J6aoHQXLxUQ 3600 ELF_4Qna4KWEr9XyxewGNHku1gwUvqtfsARSHcwjd3WXBpLw9Yx Initialize ["aelf","AElf","100000","1"]
+	create-proposal InitializeToken ELF_4a5F84J6Q6STtdqaSG9f7AEQq7kEgSqGSpv3J6aoHQXLxUQ 3600 ELF_4Qna4KWEr9XyxewGNHku1gwUvqtfsARSHcwjd3WXBpLw9Yx Initialize ["aelf","AElf","100000","1"]
 	```
 
 ## 查看提案
