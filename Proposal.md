@@ -98,9 +98,9 @@ AELF_CLI_ACCOUNT
 
 * CMD 
 
-	```release <proposal_id>```
+	```release-proposal <proposal_id>```
 
 * Demo
 
-	```release e49a32f74695ecb81ec1f504ac5506cb462fbb19159fe01c46c33df1c8282e93```
+	```release-proposal e49a32f74695ecb81ec1f504ac5506cb462fbb19159fe01c46c33df1c8282e93```
 
